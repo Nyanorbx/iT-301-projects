@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daily Mood Check In Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Daily Mood Check In Tracker</h1>
+    <p>Keep track of how you feel throughout the day and week.</p>
+  </header>
+
+  <main>
+    <!-- 1. Summary Section -->
+    <section id="summary-box">
+      <div>
+        <span>Total Check-Ins</span>
+        <p id="total-entries"></p>
+      </div>
+      <div>
+        <span>Average Mood Score</span>
+        <p id="avg-score"></p>
+      </div>
+    </section>
+
+    <!-- 2. Mood Entry Form -->
+    <section>
+      <h2>Log Your Mood</h2>
+      <form id="mood-form">
+        <label for="mood-select">1. Select Your Mood:</label>
+        <select id="mood-select" name="mood" required>
+          <option value="">-- Choose an Emoji Mood --</option>
+          <option value="Happy">😊 Happy</option>
+          <option value="Sad">😢 Sad</option>
+          <option value="Angry">😠 Angry</option>
+          <option value="Calm">😌 Calm</option>
+          <option value="Grateful">🙏 Grateful</option>
+        </select>
+
+        <label for="rating-input">2. Mood Rating (1 - 10):</label>
+        <input type="number" id="rating-input" name="rating" min="1" max="10" placeholder="Enter a number from 1 to 10, 1 being barley 10 being 100%" required>
+
+        <label for="note-input">3. Diary Entry / Short Note:</label>
+        <input type="text" id="note-input" name="note" placeholder="Write a quick note about your day..." required>
+
+        <label for="color-input">4. Pick a Mood Color:</label>
+        <input type="color" id="color-input" name="moodColor" value="#f48fb1">
+
+        <p id="error-msg"></p>
+        <button type="submit" id="submit-btn">Save Check-In</button>
+      </form>
+
+      <!-- Motivational Quotes -->
+      <div id="quote-display">
+        "Keep going, every small step forward counts!"
+      </div>
+    </section>
+
+    <!-- 3. Filter & Saved Entries -->
+    <section>
+      <div id="filter-row">
+        <h2>My Mood History</h2>
+        <select id="filter-mood" >
+          <option value="All">Show: All Moods</option>
+          <option value="Happy">😊 Happy</option>
+          <option value="Sad">😢 Sad</option>
+          <option value="Angry">😠 Angry</option>
+          <option value="Calm">😌 Calm</option>
+          <option value="Grateful">🙏 Grateful</option>
+        </select>
+      </div>
+
+      <!-- Static Sample Records -->
+      <div id="entries-list">
+        
+
+      
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Ben Nyanor - IT 301 Project 2</p>
+  </footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="script.js"></script>
+
+  
+</body>
+
+
+</html>
